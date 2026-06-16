@@ -1,0 +1,21 @@
+diff --git a/node_modules/@angular-architects/native-federation/src/utils/check-for-invalid-imports.js b/node_modules/@angular-architects/native-federation/src/utils/check-for-invalid-imports.js
+index b3a2fd9..f56a54c 100644
+--- a/node_modules/@angular-architects/native-federation/src/utils/check-for-invalid-imports.js
++++ b/node_modules/@angular-architects/native-federation/src/utils/check-for-invalid-imports.js
+@@ -9,12 +9,12 @@ export function checkForInvalidImports(importList, type) {
+         const queryIndex = mappingImport.search(/[?#]/);
+         const sanitizedImport = queryIndex >= 0 ? mappingImport.slice(0, queryIndex) : mappingImport;
+         const segmentStart = sanitizedImport.lastIndexOf('/') + 1;
+-        const dotIndex = sanitizedImport.lastIndexOf('.');
+-        if (dotIndex < segmentStart) {
+-            importsWithDot.push(mappingImport);
++        const lastSegment = sanitizedImport.slice(segmentStart);
++        const dotIndex = lastSegment.lastIndexOf('.');
++        if (dotIndex < 0) {
+             continue;
+         }
+-        const extension = sanitizedImport.slice(dotIndex + 1);
++        const extension = lastSegment.slice(dotIndex + 1);
+         if (!ALLOWED_FILE_EXTENSIONS.has(extension)) {
+             importsWithDot.push(mappingImport);
+         }
