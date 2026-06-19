@@ -4,7 +4,7 @@
   "scripts": {
     "postinstall": "patch-package",
     "ng": "ng",
-    "start:all": "concurrently \"ng serve mfe1\" \"ng serve mfe2\" \"ng serve mfe3\" \"ng serve host\"",
+    "start:all": "concurrently \"ng serve mfe1\" \"ng serve mfe2\" \"ng serve mfe3\" \"ng serve mfe5\" \"ng serve host\"",
     "start": "ng serve",
     "build": "ng build",
     "watch": "ng build mfe1 --watch --configuration development",
@@ -21,6 +21,7 @@
     "@angular/platform-browser": "^22.0.0",
     "@angular/platform-browser-dynamic": "^22.0.0",
     "@angular/router": "^22.0.0",
+    "chart.js": "^4.5.1",
     "es-module-shims": "^1.5.12",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0",

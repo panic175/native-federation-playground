@@ -66,6 +66,8 @@ function test(description, fn, input, expectedError) {
 
 const validImports = [
     ['chart.js', 'package name with dot but .js is an allowed extension'],
+    ['chart.js/auto', 'subpath export of a package whose name contains a dot'],
+    ['chart.js/helpers', 'another subpath export with dot in package name'],
     ['./projects/lib.v2/index', 'dot in directory name (lib.v2), no file extension'],
     ['./build/2.0/shared', 'dot in directory name (2.0), no file extension'],
     ['@angular/core', 'scoped package name (no dots)'],
@@ -97,9 +99,38 @@ for (const [path, desc] of invalidImports) {
     allPassed &= test(desc, fixedCheckForInvalidImports, [path], true);
 }
 
+// Also test the actual installed (patched) function
+const patchedDir = '../node_modules/@angular-architects/native-federation/src/utils/check-for-invalid-imports.js';
+const { checkForInvalidImports: patchedFn } = await import(patchedDir);
+const installedTests = [
+    ['chart.js/auto', 'subpath export (chart.js/auto)', false],
+    ['./projects/lib.v2/index', 'dot in directory name', false],
+    ['./build/2.0/shared', 'version in dir name', false],
+    ['lodash.merge', 'disallowed extension .merge', true],
+    ['@scope/lib.v2', 'disallowed extension .v2', true],
+];
+console.log('\n=== INSTALLED (PATCHED) FUNCTION ===\n');
+for (const [path, desc, shouldThrow] of installedTests) {
+    try {
+        patchedFn([path], 'test');
+        if (shouldThrow) {
+            console.log(`  FAIL: ${desc} — expected error but got none`);
+            allPassed = false;
+        } else {
+            console.log(`  PASS: ${desc}`);
+        }
+    } catch (e) {
+        if (shouldThrow) {
+            console.log(`  PASS: ${desc} — correctly rejected`);
+        } else {
+            console.log(`  FAIL: ${desc} — unexpected error: ${e.message}`);
+            allPassed = false;
+        }
+    }
+}
 if (allPassed) {
     console.log('\n✓ All tests passed\n');
 } else {
-    console.log('\n✗ Some tests failed\n');
+    console.log('\n\u2717 Some tests failed\n');
     process.exit(1);
 }

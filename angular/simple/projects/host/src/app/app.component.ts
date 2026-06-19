@@ -16,6 +16,7 @@ export class AppComponent {
   constructor() {
     this.loader.loadRemoteModule('team/mfe1', './Component');
     this.loader.loadRemoteModule('mfe2', './Component');
+    this.loader.loadRemoteModule('mfe5', './Component');
   }
 
   showMfe3() {
